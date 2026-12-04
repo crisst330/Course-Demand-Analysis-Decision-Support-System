@@ -1,4 +1,11 @@
-h2 {
-    text-align: center;
-    color: #333;
+body { 
+    background: #f7f8fa; 
+}
+
+h1 { 
+    font-size: 1.8rem; 
+}
+
+.card { 
+    max-width: 920px; 
 }
