@@ -41,7 +41,8 @@ app.use(session({
 }));
 
 function requireLogin(req, res, next) {
-  if (req.session.username === "admin") return next();
+  if (req.session.username === "admin") 
+    return next();
   res.status(401).json({ error: "Please log in first." });
 }
 
@@ -76,10 +77,12 @@ app.post("/api/login", async (req, res) => {
       return res.status(401).json({ error: "Invalid username or password." });
     }
     req.session.regenerate((error) => {
-      if (error) return res.status(500).json({ error: "Could not start login session." });
+      if (error) 
+        return res.status(500).json({ error: "Could not start login session." });
       req.session.username = username;
       req.session.save((saveError) => {
-        if (saveError) return res.status(500).json({ error: "Could not save login session." });
+        if (saveError) 
+          return res.status(500).json({ error: "Could not save login session." });
         res.json({ authenticated: true });
       });
     });
@@ -91,7 +94,8 @@ app.post("/api/login", async (req, res) => {
 
 app.post("/api/logout", (req, res) => {
   req.session.destroy((error) => {
-    if (error) return res.status(500).json({ error: "Could not log out." });
+    if (error) 
+      return res.status(500).json({ error: "Could not log out." });
     res.clearCookie("cs5200.sid");
     res.json({ loggedOut: true });
   });
@@ -119,6 +123,29 @@ app.get("/api/active-requests", requireLogin, async (req, res) => {
   }
 });
 
+// Protected SQL route: retrieves overall recorded course requests.
+// Includes all academic terms and request statuses.
+app.get("/api/overall-requests", requireLogin, async (req, res) => {
+  try {
+    const [rows] = await db.query(
+      `SELECT RequestedCourseCode,
+              RequestedCourseName,
+              TotalRequests
+       FROM MostRequestedCoursesView
+       ORDER BY TotalRequests DESC, RequestedCourseCode`
+    );
+
+    res.json(rows);
+
+  } catch (error) {
+    console.error("Overall request query failed:", error.message);
+
+    res.status(500).json({
+      error: "Could not load overall recorded requests. Verify the view exists."
+    });
+  }
+});
+
 // Development-only browser refresh, matching the original starter.
 app.get("/__dev/reload", (req, res) => {
   res.setHeader("Content-Type", "text/event-stream");
@@ -128,17 +155,21 @@ app.get("/__dev/reload", (req, res) => {
   res.write("data: connected\n\n");
 });
 
-// Protect the dashboard page. Static JS/CSS are not sensitive; API data is protected.
+// Protects the dashboard page. Static JS/CSS are not sensitive; API data is protected.
 app.get(["/", "/index.html"], (req, res) => {
-  if (req.session.username !== "admin") return res.redirect("/login");
+  if (req.session.username !== "admin") 
+    return res.redirect("/login");
   res.sendFile(path.join(frontendDir, "index.html"));
 });
+
 app.get("/login", (req, res) => {
-  if (req.session.username === "admin") return res.redirect("/");
+  if (req.session.username === "admin") 
+    return res.redirect("/");
   res.sendFile(path.join(frontendDir, "login.html"));
 });
 app.use(express.static(frontendDir, { index: false }));
 
+// Start the server where the app is listening for requests on port 3000.
 app.listen(PORT, () => {
   console.log(`App: http://localhost:${PORT}`);
   console.log(`Database target: ${process.env.DB_NAME || "(not configured)"}`);

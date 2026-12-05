@@ -36,12 +36,12 @@ button.addEventListener("click", async () => {
       results.appendChild(row);
     }
 
-    // One course row may represent many Active requests.
+    // One course row may represent many 'Active' requests.
     const totalActiveRequests = data.reduce(
       (sum, item) => sum + Number(item.ActiveRequests), 0
     );
     statusMessage.textContent =
-      `${data.length} course(s); ${totalActiveRequests} Active request(s) for the selected term.`;
+      `${data.length} course(s); ${totalActiveRequests} 'Active' request(s) for the selected term.`;
   } catch (error) {
     statusMessage.textContent = error.message;
   } finally {
@@ -61,10 +61,47 @@ logoutButton.addEventListener("click", async () => {
   }
 });
 
-// Keep the existing development-only browser auto-refresh.
+// Keeps the existing development-only browser auto-refresh.
 const liveReload = new EventSource("/__dev/reload");
 let connectedOnce = false;
 liveReload.onopen = () => {
   if (connectedOnce) window.location.reload();
   connectedOnce = true;
 };
+// Separate report: counts recorded requests across ALL terms and statuses.
+const overallButton = document.getElementById("loadOverall");
+const overallResults = document.getElementById("overallResults");
+const overallStatus = document.getElementById("overallStatus");
+
+overallButton.addEventListener("click", async () => {
+  overallButton.disabled = true;
+  overallResults.replaceChildren();
+  overallStatus.textContent = "Loading overall recorded requests...";
+
+  try {
+    const response = await fetch("/api/overall-requests");
+    if (response.status === 401) {
+      window.location.assign("/login");
+      return;
+    }
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "Request failed.");
+
+    for (const item of data) {
+      const row = document.createElement("tr");
+      for (const value of [item.RequestedCourseCode, item.RequestedCourseName, item.TotalRequests]) {
+        const cell = document.createElement("td");
+        cell.textContent = String(value);
+        row.appendChild(cell);
+      }
+      overallResults.appendChild(row);
+    }
+
+    const total = data.reduce((sum, item) => sum + Number(item.TotalRequests), 0);
+    overallStatus.textContent = `${data.length} course(s); ${total} recorded request(s) across all terms and statuses.`;
+  } catch (error) {
+    overallStatus.textContent = error.message;
+  } finally {
+    overallButton.disabled = false;
+  }
+});
