@@ -68,6 +68,12 @@ async function loadRequests() {
 
 loadButton.addEventListener("click", loadRequests);
 
+// Clicking a request row fills its ID into the update form.
+results.addEventListener("click", (event) => {
+  const row = event.target.closest("tr");
+  if (row) requestIdInput.value = row.cells[0].textContent;
+});
+
 // Fills the term filter from the TERM table, then loads the full list once.
 fetchJson("/api/terms")
   .then((terms) => {
