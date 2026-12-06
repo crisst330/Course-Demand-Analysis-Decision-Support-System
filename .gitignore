@@ -1,0 +1,48 @@
+
+# ==========================================
+# CS5200 Project #5 - Git Ignore
+# Course Demand Analysis & Decision Support
+# ==========================================
+
+# Node.js dependencies
+node_modules/
+
+# Environment variables and credentials
+.env
+.env.*
+!.env.example
+
+# Application logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# macOS system files
+.DS_Store
+._*
+__MACOSX/
+
+# Windows system files
+Thumbs.db
+Desktop.ini
+
+# IDE and editor settings
+.vscode/
+.idea/
+
+# Temporary files
+*.tmp
+*.temp
+*.swp
+*.bak
+
+# Local build and test artifacts
+coverage/
+dist/
+build/
+.cache/
+
+# Compressed project archives
+*.zip
