@@ -3,6 +3,7 @@
 import "dotenv/config";
 import mysql from "mysql2/promise";
 import bcrypt from "bcryptjs";
+import process from 'process';
 import { randomBytes } from "node:crypto";
 
 const password = randomBytes(12).toString("base64url");
