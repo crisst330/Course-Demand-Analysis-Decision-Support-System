@@ -391,11 +391,7 @@ app.post("/api/courses", requireLogin, async (req, res) => {
     });
 
   } catch (error) {
-    console.error("Course creation failed:", error.message);
-
-    res.status(400).json({
-      error: "Could not create course. Check the course code and program ID."
-    });
+    sendDatabaseError(res, error, "Course creation", "Could not create course. Check the course code and program ID.");
   }
 });
 
@@ -585,6 +581,32 @@ app.patch("/api/program-courses/:programId/:courseCode", requireLogin, async (re
   }
 });
 
+// Deletes a program-course link. trg_programcourse_before_delete can reject
+// it, and its message is sent to the browser.
+app.delete("/api/program-courses/:programId/:courseCode", requireLogin, async (req, res) => {
+  const programId = toPositiveId(req.params.programId);
+  const courseCode = req.params.courseCode;
+  if (!programId || courseCode.length > 10)
+    return res.status(400).json({ error: "Choose a valid program-course link." });
+
+  try {
+    const [rows] = await db.execute(
+      `${programCourseSelect} WHERE PC.ProgramID = ? AND PC.CourseCode = ?`,
+      [programId, courseCode]
+    );
+    if (!rows.length)
+      return res.status(404).json({ error: "Program-course link not found." });
+
+    await db.execute(
+      "DELETE FROM PROGRAM_COURSE WHERE ProgramID = ? AND CourseCode = ?",
+      [programId, courseCode]
+    );
+    res.json({ deleted: rows[0] });
+  } catch (error) {
+    sendDatabaseError(res, error, "Program-course delete", "Could not delete the program-course link.");
+  }
+});
+
 // Creates a new program and a new course, and links them.
 // Executes the AddProgramAndCourse stored procedure.
 // Used by: Programs (planned, Mingjun's programs.html, the "add both" form).
@@ -658,6 +680,20 @@ app.get(["/reports", "/reports.html"], (req, res) => {
   if (req.session.username !== "admin")
     return res.redirect("/login");
   res.sendFile(path.join(frontendDir, "reports.html"));
+});
+
+// Database Management page
+app.get(["/integrity", "/integrity.html"], (req, res) => {
+  if (req.session.username !== "admin")
+    return res.redirect("/login");
+  res.sendFile(path.join(frontendDir, "integrity.html"));
+});
+
+// Programs page
+app.get(["/programs", "/programs.html"], (req, res) => {
+  if (req.session.username !== "admin")
+    return res.redirect("/login");
+  res.sendFile(path.join(frontendDir, "programs.html"));
 });
 
 // Serves static frontend files (CSS, JS, images, etc.) without exposing the index.html file.
