@@ -8,7 +8,8 @@ async function fetchJson(url, options) {
     throw new Error("Please log in first.");
   }
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "Request failed.");
+  if (!response.ok) 
+    throw new Error(data.error || "Request failed.");
   return data;
 }
 
@@ -27,7 +28,8 @@ function value(id) {
 
 // Empties text inputs after a successful save. Selects keep their choice.
 function clearInputs(ids) {
-  for (const id of ids) document.getElementById(id).value = "";
+  for (const id of ids) 
+    document.getElementById(id).value = "";
 }
 
 // Connects a button to a save action. The action returns the success message;
@@ -108,7 +110,8 @@ logoutButton.addEventListener("click", async () => {
   logoutButton.disabled = true;
   try {
     const response = await fetch("/api/logout", { method: "POST" });
-    if (!response.ok) throw new Error("Could not log out.");
+    if (!response.ok) 
+      throw new Error("Could not log out.");
     window.location.assign("/login");
   } catch (error) {
     document.getElementById("addProgramMessage").textContent = error.message;
@@ -120,6 +123,7 @@ logoutButton.addEventListener("click", async () => {
 const liveReload = new EventSource("/__dev/reload");
 let connectedOnce = false;
 liveReload.onopen = () => {
-  if (connectedOnce) window.location.reload();
+  if (connectedOnce) 
+    window.location.reload();
   connectedOnce = true;
 };

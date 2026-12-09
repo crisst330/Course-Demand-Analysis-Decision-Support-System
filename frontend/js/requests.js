@@ -19,7 +19,8 @@ async function fetchJson(url, options) {
     throw new Error("Please log in first.");
   }
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "Request failed.");
+  if (!response.ok) 
+    throw new Error(data.error || "Request failed.");
   return data;
 }
 
@@ -71,7 +72,8 @@ loadButton.addEventListener("click", loadRequests);
 // Clicking a request row fills its ID into the update form.
 results.addEventListener("click", (event) => {
   const row = event.target.closest("tr");
-  if (row) requestIdInput.value = row.cells[0].textContent;
+  if (row) 
+    requestIdInput.value = row.cells[0].textContent;
 });
 
 // Fills the term filter from the TERM table, then loads the full list once.
@@ -130,6 +132,7 @@ logoutButton.addEventListener("click", async () => {
 const liveReload = new EventSource("/__dev/reload");
 let connectedOnce = false;
 liveReload.onopen = () => {
-  if (connectedOnce) window.location.reload();
+  if (connectedOnce) 
+    window.location.reload();
   connectedOnce = true;
 };

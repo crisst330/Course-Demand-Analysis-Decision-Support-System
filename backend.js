@@ -46,8 +46,7 @@ function requireLogin(req, res, next) {
   res.status(401).json({ error: "Please log in first." });
 }
 
-// Sends database errors in the team's { error } shape. Trigger and procedure
-// rejections (SIGNAL SQLSTATE '45000') carry messages written for users.
+// Sends database errors
 function sendDatabaseError(res, error, label, fallbackMessage) {
   if (error.sqlState === "45000")
     return res.status(400).json({ error: error.sqlMessage });
@@ -80,11 +79,13 @@ app.get("/api/health", async (req, res) => {
   }
 });
 
+// Public session check
 app.get("/api/session", (req, res) => {
   res.set("Cache-Control", "no-store");
   res.json({ authenticated: req.session.username === "admin" });
 });
 
+// Public login route (authentication required for admin)
 app.post("/api/login", async (req, res) => {
   const username = String(req.body?.username || "").trim();
   const password = String(req.body?.password || "");
@@ -115,6 +116,7 @@ app.post("/api/login", async (req, res) => {
   }
 });
 
+// Public logout route
 app.post("/api/logout", (req, res) => {
   req.session.destroy((error) => {
     if (error) 
@@ -124,7 +126,7 @@ app.post("/api/logout", (req, res) => {
   });
 });
 
-// Protected SQL route: only authenticated users can retrieve student demand.
+// Protected route: only authenticated users can retrieve active course requests.
 app.get("/api/active-requests", requireLogin, async (req, res) => {
   const termId = Number(req.query.termId);
   if (!Number.isSafeInteger(termId) || termId < 1) {
@@ -280,7 +282,6 @@ app.get("/api/term-demand", requireLogin, async (req, res) => {
   }
 });
 
-
  // Creates a new academic program and associates it with an existing course.
  // Executes the AddProgramWithCourse stored procedure.
  app.post("/api/programs", requireLogin, async (req, res) => {
@@ -395,21 +396,7 @@ app.post("/api/courses", requireLogin, async (req, res) => {
   }
 });
 
-// Which page uses which API route (every logged-in page also calls POST /api/logout):
-//   Login page:          POST /api/login
-//   Dashboard:           GET /api/active-requests, GET /api/overall-requests
-//   Student Requests:    GET /api/terms, GET /api/requests,
-//                        GET and PATCH /api/request-status/:id
-//   Reports:             GET /api/terms, GET /api/term-demand, GET /api/term-offerings,
-//                        GET /api/reports/requirement-types
-//   Programs (planned, Mingjun's programs.html):
-//                        POST /api/programs, POST /api/courses, POST /api/programs/with-new-course
-//   Database Management (planned, Mingjun's integrity.html):
-//                        GET /api/program-courses, PATCH /api/program-courses/:programId/:courseCode
-//   No page:             GET /api/health (connection check), GET /api/session
-
 // Retrieves all academic terms for the term dropdowns.
-// Used by: Student Requests (term filter) and Reports (term dropdown).
 app.get("/api/terms", requireLogin, async (req, res) => {
   try {
     const [rows] = await db.execute(
@@ -423,7 +410,6 @@ app.get("/api/terms", requireLogin, async (req, res) => {
 
 // Retrieves student course requests from CourseRequestView.
 // Search, active status, and term filters are optional.
-// Used by: Student Requests (request list and filters).
 app.get("/api/requests", requireLogin, async (req, res) => {
   const search = String(req.query.search || "").trim();
   const activeStatus = req.query.activeStatus;
@@ -474,7 +460,6 @@ app.get("/api/requests", requireLogin, async (req, res) => {
 });
 
 // Retrieves course offering details (course name, campus, mode) for a term.
-// Used by: Reports (course demand by academic term), joined to /api/term-demand by CRN.
 app.get("/api/term-offerings", requireLogin, async (req, res) => {
   const termId = toPositiveId(req.query.termId);
   if (!termId)
@@ -498,7 +483,6 @@ app.get("/api/term-offerings", requireLogin, async (req, res) => {
 
 // Counts program-course links by requirement type.
 // Executes the CountProgramCourseTypes stored procedure (ProgramCourseCursor).
-// Used by: Reports (course requirement types).
 app.get("/api/reports/requirement-types", requireLogin, async (req, res) => {
   try {
     const [resultSets] = await db.query("CALL CountProgramCourseTypes()");
@@ -518,7 +502,6 @@ const programCourseSelect =
    JOIN COURSE AS C ON PC.CourseCode = C.CourseCode`;
 
 // Retrieves all program-course links.
-// Used by: Database Management (planned, Mingjun's integrity.html).
 app.get("/api/program-courses", requireLogin, async (req, res) => {
   try {
     const [rows] = await db.execute(
@@ -533,7 +516,6 @@ app.get("/api/program-courses", requireLogin, async (req, res) => {
 
 // Updates a program-course link. trg_programcourse_before_update rejects any
 // change to ProgramID or CourseCode, and its message is sent to the browser.
-// Used by: Database Management (planned, Mingjun's integrity.html).
 app.patch("/api/program-courses/:programId/:courseCode", requireLogin, async (req, res) => {
   const programId = toPositiveId(req.params.programId);
   const courseCode = req.params.courseCode;
@@ -609,7 +591,6 @@ app.delete("/api/program-courses/:programId/:courseCode", requireLogin, async (r
 
 // Creates a new program and a new course, and links them.
 // Executes the AddProgramAndCourse stored procedure.
-// Used by: Programs (planned, Mingjun's programs.html, the "add both" form).
 app.post("/api/programs/with-new-course", requireLogin, async (req, res) => {
   const programName = String(req.body?.programName || "").trim();
   const courseCode = String(req.body?.courseCode || "").trim();
@@ -645,7 +626,7 @@ app.post("/api/programs/with-new-course", requireLogin, async (req, res) => {
   }
 });
 
-// Development-only browser refresh, matching the original starter
+// Reload endpoint for development-only browser refresh
 app.get("/__dev/reload", (req, res) => {
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-cache, no-transform");

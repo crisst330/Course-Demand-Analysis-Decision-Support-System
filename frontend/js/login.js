@@ -16,7 +16,8 @@ form.addEventListener("submit", async (event) => {
       }),
     });
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Login failed.");
+    if (!response.ok) 
+      throw new Error(data.error || "Login failed.");
     window.location.assign("/");
   } catch (error) {
     loginStatus.textContent = error.message;

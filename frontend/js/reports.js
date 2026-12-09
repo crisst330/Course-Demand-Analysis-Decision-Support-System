@@ -15,7 +15,8 @@ async function fetchJson(url, options) {
     throw new Error("Please log in first.");
   }
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "Request failed.");
+  if (!response.ok) 
+    throw new Error(data.error || "Request failed.");
   return data;
 }
 
@@ -111,7 +112,8 @@ logoutButton.addEventListener("click", async () => {
   logoutButton.disabled = true;
   try {
     const response = await fetch("/api/logout", { method: "POST" });
-    if (!response.ok) throw new Error("Could not log out.");
+    if (!response.ok) 
+      throw new Error("Could not log out.");
     window.location.assign("/login");
   } catch (error) {
     termStatus.textContent = error.message;
@@ -123,6 +125,7 @@ logoutButton.addEventListener("click", async () => {
 const liveReload = new EventSource("/__dev/reload");
 let connectedOnce = false;
 liveReload.onopen = () => {
-  if (connectedOnce) window.location.reload();
+  if (connectedOnce) 
+    window.location.reload();
   connectedOnce = true;
 };

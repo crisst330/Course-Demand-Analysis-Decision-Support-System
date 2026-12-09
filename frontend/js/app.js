@@ -85,7 +85,8 @@ overallButton.addEventListener("click", async () => {
       return;
     }
     const data = await response.json();
-    if (!response.ok) throw new Error(data.error || "Request failed.");
+    if (!response.ok) 
+      throw new Error(data.error || "Request failed.");
 
     for (const item of data) {
       const row = document.createElement("tr");

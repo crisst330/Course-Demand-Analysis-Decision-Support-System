@@ -23,7 +23,8 @@ async function fetchJson(url, options) {
     throw new Error("Please log in first.");
   }
   const data = await response.json();
-  if (!response.ok) throw new Error(data.error || "Request failed.");
+  if (!response.ok) 
+    throw new Error(data.error || "Request failed.");
   return data;
 }
 
@@ -101,7 +102,8 @@ async function loadLinks() {
         setSelected(link);
       });
     }
-    if (!stillSelected) setSelected(null);
+    if (!stillSelected) 
+      setSelected(null);
     statusMessage.textContent = `${links.length} course assignment(s) found.`;
   } catch (error) {
     statusMessage.textContent = error.message;
@@ -117,7 +119,8 @@ loadLinks();
 // sent too, so trg_programcourse_before_update can refuse a changed program ID
 // or course code, and its message is shown here.
 updateButton.addEventListener("click", async () => {
-  if (!selected) return;
+  if (!selected) 
+    return;
   updateButton.disabled = true;
   deleteButton.disabled = true;
   actionResults.replaceChildren();
@@ -159,12 +162,14 @@ updateButton.addEventListener("click", async () => {
 // Deletes the selected link after confirmation. The database trigger
 // trg_programcourse_before_delete can refuse it, and its message is shown here.
 deleteButton.addEventListener("click", async () => {
-  if (!selected) return;
+  if (!selected) 
+    return;
   const link = selected;
   const confirmed = window.confirm(
     `Delete the link between ${link.ProgramName} and ${link.CourseCode}? This cannot be undone.`
   );
-  if (!confirmed) return;
+  if (!confirmed) 
+    return;
 
   updateButton.disabled = true;
   deleteButton.disabled = true;
@@ -195,7 +200,8 @@ logoutButton.addEventListener("click", async () => {
   logoutButton.disabled = true;
   try {
     const response = await fetch("/api/logout", { method: "POST" });
-    if (!response.ok) throw new Error("Could not log out.");
+    if (!response.ok) 
+      throw new Error("Could not log out.");
     window.location.assign("/login");
   } catch (error) {
     statusMessage.textContent = error.message;
@@ -207,6 +213,7 @@ logoutButton.addEventListener("click", async () => {
 const liveReload = new EventSource("/__dev/reload");
 let connectedOnce = false;
 liveReload.onopen = () => {
-  if (connectedOnce) window.location.reload();
+  if (connectedOnce) 
+    window.location.reload();
   connectedOnce = true;
 };
