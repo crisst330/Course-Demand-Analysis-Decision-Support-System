@@ -21,7 +21,7 @@
         <div>
           <h1>Course Demand Analysis &amp; Decision Support System</h1>
           <p class="text-secondary">
-            CS5200 Project #5 — Programs and courses
+            Add new academic programs, courses, and their course requirements.
           </p>
         </div>
         <button
@@ -49,14 +49,12 @@
       <section class="card p-4 mt-4">
         <h2 class="h5">Add a program with an existing course</h2>
         <p class="text-secondary">
-          Every program needs at least one course, so a new program is saved
-          together with its first course link.
+          Create a new academic program and choose an existing course to include
+          in it.
         </p>
         <label for="aProgramName" class="form-label">Program name</label>
         <input id="aProgramName" class="form-control mb-3" maxlength="50" />
-        <label for="aCourseCode" class="form-label"
-          >Existing course code</label
-        >
+        <label for="aCourseCode" class="form-label">Existing course code</label>
         <input id="aCourseCode" class="form-control mb-3" maxlength="10" />
         <label for="aReqType" class="form-label">Requirement type</label>
         <select id="aReqType" class="form-select mb-3">
@@ -83,9 +81,8 @@
       <section class="card p-4 mt-4">
         <h2 class="h5">Add a course to an existing program</h2>
         <p class="text-secondary">
-          Every course needs at least one program, so a new course is saved
-          together with its first program link. Program IDs are listed on the
-          Database Management page.
+          Create a new course and choose which academic program it belongs to.
+          You can find the Program ID on the Database Management page.
         </p>
         <label for="bCourseCode" class="form-label">Course code</label>
         <input id="bCourseCode" class="form-control mb-3" maxlength="10" />
@@ -96,12 +93,7 @@
         >
         <input id="bDescription" class="form-control mb-3" maxlength="150" />
         <label for="bCredits" class="form-label">Credits</label>
-        <input
-          id="bCredits"
-          type="number"
-          min="1"
-          class="form-control mb-3"
-        />
+        <input id="bCredits" type="number" min="1" class="form-control mb-3" />
         <label for="bProgramId" class="form-label">Existing program ID</label>
         <input
           id="bProgramId"
@@ -134,7 +126,7 @@
       <section class="card p-4 mt-4">
         <h2 class="h5">Add a new program and a new course</h2>
         <p class="text-secondary">
-          Creates both and links them to each other in one step.
+          Create a new academic program and its first course at the same time.
         </p>
         <label for="cProgramName" class="form-label">Program name</label>
         <input id="cProgramName" class="form-control mb-3" maxlength="50" />
@@ -147,12 +139,7 @@
         >
         <input id="cDescription" class="form-control mb-3" maxlength="150" />
         <label for="cCredits" class="form-label">Credits</label>
-        <input
-          id="cCredits"
-          type="number"
-          min="1"
-          class="form-control mb-3"
-        />
+        <input id="cCredits" type="number" min="1" class="form-control mb-3" />
         <label for="cReqType" class="form-label">Requirement type</label>
         <select id="cReqType" class="form-select mb-3">
           <option value="Required">Required</option>

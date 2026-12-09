@@ -61,7 +61,7 @@ function setSelected(link) {
     typeSelect.value = link.CourseRequirementType;
     breadthInput.value = link.BreadthArea ?? "";
   } else {
-    selectedLabel.textContent = "No link selected.";
+    selectedLabel.textContent = "No course selected.";
     programIdInput.value = "";
     courseCodeInput.value = "";
     breadthInput.value = "";
@@ -102,7 +102,7 @@ async function loadLinks() {
       });
     }
     if (!stillSelected) setSelected(null);
-    statusMessage.textContent = `${links.length} program-course link(s) found.`;
+    statusMessage.textContent = `${links.length} course assignment(s) found.`;
   } catch (error) {
     statusMessage.textContent = error.message;
   } finally {

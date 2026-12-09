@@ -21,7 +21,7 @@
         <div>
           <h1>Course Demand Analysis &amp; Decision Support System</h1>
           <p class="text-secondary">
-            CS5200 Project #5 — Student course requests
+            Find, review, and update individual student course requests.
           </p>
         </div>
         <button
@@ -41,9 +41,11 @@
           >Reports</a
         >
         <a href="/programs" class="btn btn-outline-secondary btn-sm me-2">
-          Programs</a>
+          Programs</a
+        >
         <a href="/integrity" class="btn btn-outline-secondary btn-sm">
-          Database Management</a>
+          Database Management</a
+        >
       </nav>
       <section class="card p-4 mt-4">
         <h2 class="h5">Student course requests</h2>
@@ -91,11 +93,13 @@
       <section class="card p-4 mt-4">
         <h2 class="h5">Update request status</h2>
         <p class="text-secondary">
-          Changes the status of one request. Its active status updates
-          automatically: Approved → Active; Pending or Waitlisted → In-process;
-          Denied or Withdrawn → Not Active.
+          Select a student request and choose its new status. Its active status
+          updates automatically: Approved → Active; Pending or Waitlisted →
+          In-process; Denied or Withdrawn → Not Active. The system will
+          automatically update whether the request counts toward current course
+          demand.
         </p>
-        <label for="requestId" class="form-label">Request ID</label>
+        <label for="requestId" class="form-label">Selected request ID</label>
         <input id="requestId" type="number" min="1" class="form-control mb-3" />
         <label for="newStatus" class="form-label">New request status</label>
         <select id="newStatus" class="form-select mb-3">
@@ -106,7 +110,7 @@
           <option value="Withdrawn">Withdrawn</option>
         </select>
         <button id="updateStatus" type="button" class="btn btn-primary">
-          Update status
+          Save request status
         </button>
         <p id="updateMessage" class="mt-3" role="status" aria-live="polite"></p>
         <div class="table-responsive">

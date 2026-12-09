@@ -20,7 +20,9 @@
       <div class="d-flex justify-content-between align-items-start gap-3">
         <div>
           <h1>Course Demand Analysis &amp; Decision Support System</h1>
-          <p class="text-secondary">CS5200 Project #5 — Reports</p>
+          <p class="text-secondary">
+            Explore course demand and academic program requirements.
+          </p>
         </div>
         <button
           id="logoutButton"
@@ -35,19 +37,19 @@
         <a href="/requests" class="btn btn-outline-secondary btn-sm me-2"
           >Student Requests</a
         >
-        <a href="/reports" class="btn btn-primary btn-sm me-2">
-          Reports</a>
+        <a href="/reports" class="btn btn-primary btn-sm me-2"> Reports</a>
         <a href="/programs" class="btn btn-outline-secondary btn-sm me-2">
-          Programs</a>
+          Programs</a
+        >
         <a href="/integrity" class="btn btn-outline-secondary btn-sm">
-          Database Management</a>
+          Database Management</a
+        >
       </nav>
       <section class="card p-4 mt-4">
         <h2 class="h5">Course demand by academic term</h2>
         <p class="text-secondary">
-          Recorded requests of every status for each course offering in the
-          selected term, including offerings with no requests. The dashboard
-          counts 'Active' requests only.
+          See how many requests each course received during the selected
+          academic term, including courses with no requests.
         </p>
         <label for="reportTerm" class="form-label">Academic term</label>
         <select id="reportTerm" class="form-select mb-3"></select>
@@ -74,14 +76,15 @@
       <section class="card p-4 mt-4">
         <h2 class="h5">Course requirement types</h2>
         <p class="text-secondary">
-          Number of program-course assignments for each requirement type.
+          See how courses are classified across academic programs as Required,
+          Core, Elective, or Optional.
         </p>
         <button
           id="loadRequirementTypes"
           type="button"
           class="btn btn-outline-primary"
         >
-          Count requirement types
+          View course requirements
         </button>
         <p id="typesStatus" class="mt-3" role="status" aria-live="polite"></p>
         <div class="table-responsive">

@@ -1,11 +1,119 @@
-body { 
-    background: #f7f8fa; 
+
+/* ========================================
+   General Application Styles
+   ======================================== */
+
+body {
+    background: #f7f8fa;
 }
 
-h1 { 
-    font-size: 1.8rem; 
+h1 {
+    font-size: 1.8rem;
 }
 
-.card { 
-    max-width: 920px; 
+.card {
+    max-width: 920px;
+}
+
+
+/* ========================================
+   Login Page
+   ======================================== */
+
+.login-page {
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    background: #6195e9;
+}
+
+/* Centers the login form on the page */
+.login-main {
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 20px;
+}
+
+/* Login card */
+.login-card {
+    width: 100%;
+    max-width: 460px;
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #ffffff;
+    box-shadow: 0 8px 28px rgba(30, 41, 59, 0.07);
+}
+
+/* Login heading */
+.login-card h1 {
+    font-size: 1.75rem;
+    color: #1e293b;
+}
+
+/* Supporting text */
+.login-card .text-secondary {
+    color: #64748b !important;
+    line-height: 1.5;
+}
+
+/* Form labels */
+.login-card .form-label {
+    font-weight: 500;
+    color: #334155;
+}
+
+/* Username and password fields */
+.login-card .form-control {
+    padding: 11px 14px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+/* Highlight the active input */
+.login-card .form-control:focus {
+    border-color: #3b82f6;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+/* Login button */
+.login-card .btn-primary {
+    padding: 11px;
+    border-radius: 8px;
+    font-weight: 600;
+}
+
+/* Login error or success message */
+#loginStatus:empty {
+    display: none;
+}
+
+/* Footer */
+.login-footer {
+    padding: 20px 16px 26px;
+    color: #000000;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+
+/* Mobile adjustments */
+@media (max-width: 576px) {
+    .login-main {
+        padding: 24px 16px;
+    }
+
+    .login-card {
+        border-radius: 12px;
+    }
+
+    .login-card h1 {
+        font-size: 1.55rem;
+    }
+
+    .login-footer {
+        padding: 16px;
+        font-size: 0.78rem;
+    }
 }
